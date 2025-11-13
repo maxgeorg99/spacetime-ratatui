@@ -1,0 +1,21 @@
+# Rust
+/target
+Cargo.lock
+
+# SpacetimeDB
+/src/module_bindings
+.spacetime
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

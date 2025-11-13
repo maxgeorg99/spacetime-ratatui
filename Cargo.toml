@@ -1,0 +1,24 @@
+[workspace]
+members = [".", "spacetimedb"]
+
+[package]
+name = "spacetime_ratatui"
+version = "0.1.0"
+authors = ["Maximilian Georg <maxi.georg.mg@gmail.com>"]
+license = "MIT"
+edition = "2024"
+
+[dependencies]
+crossterm = "0.28.1"
+ratatui = "0.29.0"
+color-eyre = "0.6.3"
+spacetimedb-sdk = "1.8.*"
+rand = "0.8"
+
+[[bin]]
+name = "snake"
+path = "src/main.rs"
+
+[[bin]]
+name = "shooter"
+path = "src/shooter_main.rs"
