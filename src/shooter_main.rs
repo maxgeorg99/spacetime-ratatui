@@ -246,22 +246,26 @@ fn run_ui(game: Arc<Mutex<ShooterGame>>, conn: Arc<DbConnection>) -> Result<()> 
 
     loop {
         // Process all pending messages from SpacetimeDB
-        let _ = conn.frame_tick();
+        subsecond::call(|| {
+            let _ = conn.frame_tick();
+        });
 
         // Draw
         terminal.draw(|frame| {
-            let game = game.lock().unwrap();
-            frame.render_widget(&*game, frame.area());
+            subsecond::call(|| {
+                let game = game.lock().unwrap();
+                frame.render_widget(&*game, frame.area());
+            });
         })?;
 
         // Handle input
         if event::poll(Duration::from_millis(50))? {
             if let Event::Key(key) = event::read()? {
                 if key.kind == KeyEventKind::Press {
-                    let action = {
+                    let action = subsecond::call(|| {
                         let game = game.lock().unwrap();
                         game.handle_key_event(key)
-                    };
+                    });
 
                     match action {
                         Some(GameAction::Move(dx, dy)) => {
